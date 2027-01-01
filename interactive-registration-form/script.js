@@ -63,3 +63,9 @@ function validateConfirmPassword() {
 
 password.addEventListener("input", validateConfirmPassword);
 confirmPassword.addEventListener("input", validateConfirmPassword);
+
+// Load a saved username when the page opens
+const savedUsername = localStorage.getItem("username");
+if (savedUsername) {
+    username.value = savedUsername;
+}
