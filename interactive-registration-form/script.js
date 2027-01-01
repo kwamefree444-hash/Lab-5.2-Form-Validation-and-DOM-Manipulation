@@ -49,3 +49,17 @@ function validatePassword() {
 }
 
 password.addEventListener("input", validatePassword);
+
+
+function validateConfirmPassword() {
+    if (confirmPassword.validity.valueMissing) {                  // nothing typed
+        confirmPasswordError.textContent = "Must Confirm Password";
+    } else if (confirmPassword.value !== password.value) {   // they don't match
+        confirmPasswordError.textContent = "Passwords Don't Match";
+    } else {
+        confirmPasswordError.textContent = "";                            // valid, so clear it
+    }
+}
+
+password.addEventListener("input", validateConfirmPassword);
+confirmPassword.addEventListener("input", validateConfirmPassword);
