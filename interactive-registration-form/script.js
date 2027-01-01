@@ -24,4 +24,14 @@ function validateUsername() {
 username.addEventListener("input", validateUsername);
 
 
+function validateEmail() {
+    if (email.validity.valueMissing) {                // nothing typed
+        emailError.textContent = "Must have an Email";
+    } else if (email.validity.typeMismatch) {         // not shaped like an email
+        emailError.textContent = "Email must follow this format name@example.com";
+    } else {
+        emailError.textContent = "";                // valid, so clear it
+    }
+}
 
+email.addEventListener("input", validateEmail);
