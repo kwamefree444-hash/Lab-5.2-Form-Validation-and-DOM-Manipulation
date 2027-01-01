@@ -35,3 +35,17 @@ function validateEmail() {
 }
 
 email.addEventListener("input", validateEmail);
+
+function validatePassword() {
+    if (password.validity.valueMissing) {              // nothing typed
+        passwordError.textContent = "Must have a password";
+    } else if (password.validity.tooShort) {       // under 8 characters
+        passwordError.textContent = "Password must at least be 8 characters";
+    } else if (password.validity.patternMismatch) {       // missing upper, lower or number
+        passwordError.textContent = "Password must have at least one uppercase, lowercase and one number";
+    } else {
+        passwordError.textContent = "";                 // valid, so clear it
+    }
+}
+
+password.addEventListener("input", validatePassword);
