@@ -69,3 +69,20 @@ const savedUsername = localStorage.getItem("username");
 if (savedUsername) {
     username.value = savedUsername;
 }
+
+// Final check when the form is submitted
+form.addEventListener("submit", function (event) {
+    event.preventDefault();          // stop the page reloading
+
+    // run all four checks so every message shows
+    validateUsername();
+    validateEmail();
+    validatePassword();
+    validateConfirmPassword();
+
+    // find the first box whose error span has text in it
+    const fields = [username, email, password, confirmPassword];
+    const firstInvalid = fields.find(function (field) {
+        const errorSpan = document.getElementById(field.id + "Error");
+        return errorSpan.textContent !== "";
+});
