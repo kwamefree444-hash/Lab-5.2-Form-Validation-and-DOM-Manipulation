@@ -86,3 +86,13 @@ form.addEventListener("submit", function (event) {
         const errorSpan = document.getElementById(field.id + "Error");
         return errorSpan.textContent !== "";
 });
+
+    if (firstInvalid) {
+        firstInvalid.focus();       // put the cursor in that box
+    } else {
+        // everything is valid
+        localStorage.setItem("username", username.value);
+        alert("Account Created!");
+        form.reset();               // empty the form
+    }
+});   // closes the submit listener
